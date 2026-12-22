@@ -1,0 +1,27 @@
+# Program 8 - Kubernetes Python Pod
+
+# 1. Create Python Pod YAML file
+kubectl run python-pod \
+--image=python:3.12-slim \
+--restart=Never \
+--dry-run=client -o yaml \
+--command -- python -u -c "import time; print('Welcome to Kubernetes!'); print('Python Pod is running'); time.sleep(3600)" \
+> python-pod.yaml
+
+# 2. Apply Python Pod
+kubectl apply -f python-pod.yaml
+
+# 3. Check Python version
+kubectl exec -it python-pod -- python --version
+
+# 4. Enter Python interactive mode
+kubectl exec -it python-pod -- python
+
+# 5. Print Hello Students
+kubectl exec -it python-pod -- python -c "print('Hello Students!')"
+
+# 6. Add two numbers
+kubectl exec -it python-pod -- python -c "a=10; b=20; print('Sum =', a+b)"
+
+# 7. Delete Python Pod
+kubectl delete -f python-pod.yaml
